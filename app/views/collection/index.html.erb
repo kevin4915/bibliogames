@@ -9,8 +9,10 @@
       <div class="col">
         <%= link_to collection_platform_path(platform), class: "text-decoration-none" do %>
           <div class="card h-100 text-center p-2">
-            <% if platform.cover_url.present? %>
-              <img src="<%= platform.cover_url %>" class="card-img-top mx-auto" style="width:48px; height:48px; object-fit:contain;">
+            <% if platform.logo_filename.present? %>
+              <%= image_tag "platforms/#{platform.logo_filename}", style: "width:48px; height:48px; object-fit:contain;" %>
+            <% elsif platform.cover_url.present? %>
+              <img src="<%= platform.cover_url %>" style="width:48px; height:48px; object-fit:contain;">
             <% end %>
             <div class="card-body p-1">
               <small class="card-title fw-bold"><%= platform.name %></small>

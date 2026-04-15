@@ -18,4 +18,14 @@ class PlatformsController < ApplicationController
       @collected_igdb_ids = []
     end
   end
+
+  def edit
+  @platform = Platform.find(params[:id])
+  end
+
+  def update
+    @platform = Platform.find(params[:id])
+    @platform.update!(logo: params[:platform][:logo])
+    redirect_to root_path
+  end
 end
