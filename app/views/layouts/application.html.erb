@@ -15,8 +15,8 @@
       <div>
         <% if user_signed_in? %>
           <div class="dropdown" data-turbo="false">
-            <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <%= current_user.username %>
+            <button class="btn btn-outline-light btn-sm dropdown-toggle px-3" type="button" data-bs-toggle="dropdown">
+              👤 <%= current_user.username %>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><%= link_to "Ma collection", collection_path, class: "dropdown-item", data: { turbo: false } %></li>

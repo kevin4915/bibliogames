@@ -30,25 +30,32 @@
           </div>
           <% if user_signed_in? %>
             <div class="card-footer p-1">
-              <% available_platforms = game["platforms"]&.select { |p| @platforms_by_igdb_id[p["id"]] } %>
-              <% if available_platforms.present? %>
-                <form action="<%= collected_games_path %>" method="post">
-                  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-                  <input type="hidden" name="igdb_id" value="<%= game["id"] %>">
-                  <input type="hidden" name="title" value="<%= game["name"] %>">
-                  <input type="hidden" name="cover_url" value="<%= game["cover"] ? "https:#{game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
-                  <select name="platform_igdb_id" class="form-select form-select-sm mb-1">
-                    <% available_platforms.each do |p| %>
-                      <% platform = @platforms_by_igdb_id[p["id"]] %>
-                      <option value="<%= platform.id %>"><%= platform.name %></option>
-                    <% end %>
-                  </select>
-                  <button type="submit" class="btn btn-outline-secondary btn-sm w-100">＋ Ajouter</button>
-                </form>
+              <% if @collected_igdb_ids.include?(game["id"]) %>
+                <% collected_game = current_user.collected_games.joins(:game).find_by(games: { igdb_id: game["id"] }) %>
+                <%= button_to "✓ Dans ma collection", collected_game_path(collected_game),
+                      method: :delete,
+                      class: "btn btn-success btn-sm w-100" %>
               <% else %>
-                <%= button_to "＋ Ajouter", collected_games_path,
-                      params: { igdb_id: game["id"], title: game["name"], platform_id: nil },
-                      class: "btn btn-outline-secondary btn-sm w-100" %>
+                <% available_platforms = game["platforms"]&.select { |p| @platforms_by_igdb_id[p["id"]] } %>
+                <% if available_platforms.present? %>
+                  <form action="<%= collected_games_path %>" method="post">
+                    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+                    <input type="hidden" name="igdb_id" value="<%= game["id"] %>">
+                    <input type="hidden" name="title" value="<%= game["name"] %>">
+                    <input type="hidden" name="cover_url" value="<%= game["cover"] ? "https:#{game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
+                    <select name="platform_igdb_id" class="form-select form-select-sm mb-1">
+                      <% available_platforms.each do |p| %>
+                        <% platform = @platforms_by_igdb_id[p["id"]] %>
+                        <option value="<%= platform.id %>"><%= platform.name %></option>
+                      <% end %>
+                    </select>
+                    <button type="submit" class="btn btn-outline-secondary btn-sm w-100">＋ Ajouter</button>
+                  </form>
+                <% else %>
+                  <%= button_to "＋ Ajouter", collected_games_path,
+                        params: { igdb_id: game["id"], title: game["name"], platform_id: nil },
+                        class: "btn btn-outline-secondary btn-sm w-100" %>
+                <% end %>
               <% end %>
             </div>
           <% end %>

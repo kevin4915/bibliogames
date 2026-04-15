@@ -69,3 +69,18 @@ h1, h2, h3 {
 .dropdown-divider {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
+
+.form-select option {
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+.navbar .dropdown-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  padding: 6px 14px !important;
+}
+
+.navbar .dropdown-menu {
+  min-width: 180px;
+  margin-top: 8px !important;
+}
