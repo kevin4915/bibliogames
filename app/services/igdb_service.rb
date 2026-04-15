@@ -11,11 +11,11 @@ class IgdbService
   end
 
   def games_by_platform(igdb_platform_id, limit: 50, offset: 0)
-    post("/games", "fields id,name; where platforms = #{igdb_platform_id} & category = 0; limit #{limit}; offset #{offset}; sort name asc;")
+    post("/games", "fields id,name,cover.url; where platforms = #{igdb_platform_id}; limit #{limit}; offset #{offset}; sort name asc;")
   end
 
   def search(query)
-    post("/games", "fields id,name,platforms.name; search \"#{query}\"; limit 20;")
+    post("/games", "fields id,name,cover.url,platforms.name; search \"#{query}\"; where rating_count > 0; limit 20;")
   end
 
   def platforms_by_ids(ids)

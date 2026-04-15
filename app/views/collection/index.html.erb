@@ -1,0 +1,22 @@
+<h1 class="mb-4">Ma collection</h1>
+
+<% if @platforms.empty? %>
+  <p class="text-muted">Ta collection est vide. Parcours les consoles pour ajouter des jeux !</p>
+<% else %>
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
+    <% @platforms.each do |platform| %>
+      <div class="col">
+        <%= link_to collection_platform_path(platform), class: "text-decoration-none" do %>
+          <div class="card h-100 text-center p-2">
+            <% if platform.cover_url.present? %>
+              <img src="<%= platform.cover_url %>" class="card-img-top mx-auto" style="width:48px; height:48px; object-fit:contain;">
+            <% end %>
+            <div class="card-body p-1">
+              <small class="card-title fw-bold"><%= platform.name %></small>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

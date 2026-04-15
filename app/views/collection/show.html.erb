@@ -1,0 +1,31 @@
+<div class="d-flex align-items-center mb-4">
+  <%= link_to collection_path, class: "btn btn-outline-secondary btn-sm me-3" do %>
+    ← Retour
+  <% end %>
+  <h1 class="mb-0"><%= @platform.name %></h1>
+  <small class="text-muted ms-3"><%= @collected_games.count %> jeux</small>
+</div>
+
+<div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
+  <% @collected_games.each do |collected_game| %>
+    <div class="col">
+      <div class="card h-100 text-center p-2">
+        <div style="height:150px; display:flex; align-items:center; justify-content:center;">
+          <% if collected_game.game.cover_url.present? %>
+            <img src="<%= collected_game.game.cover_url %>" style="max-height:150px; max-width:100%; object-fit:contain;">
+          <% else %>
+            <%= image_tag "no-cover.png", style: "max-height:150px; max-width:100%;" %>
+          <% end %>
+        </div>
+        <div class="card-body p-1">
+          <small class="fw-bold"><%= collected_game.game.title %></small>
+        </div>
+        <div class="card-footer p-1">
+          <%= button_to "✕ Retirer", collected_game_path(collected_game),
+                method: :delete,
+                class: "btn btn-outline-danger btn-sm w-100" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
