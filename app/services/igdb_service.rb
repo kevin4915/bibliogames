@@ -22,6 +22,11 @@ class IgdbService
     post("/platforms", "fields id,name,platform_logo.url; where id = (#{ids.join(',')}); limit 50;")
   end
 
+  def games_count_by_platform(igdb_platform_id)
+    result = post("/games/count", "where platforms = #{igdb_platform_id};")
+    result["count"] || 0
+  end
+
   private
 
   def fetch_token

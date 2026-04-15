@@ -5,6 +5,7 @@
 <% else %>
   <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
     <% @platforms.each do |platform| %>
+      <% collected_count = current_user.collected_games.joins(:game).where(games: { platform_id: platform.id }).count %>
       <div class="col">
         <%= link_to collection_platform_path(platform), class: "text-decoration-none" do %>
           <div class="card h-100 text-center p-2">
@@ -13,6 +14,10 @@
             <% end %>
             <div class="card-body p-1">
               <small class="card-title fw-bold"><%= platform.name %></small>
+              <br>
+              <small class="text-muted">
+                <%= collected_count %><%= platform.games_count.present? ? "/#{platform.games_count}" : "" %>
+              </small>
             </div>
           </div>
         <% end %>

@@ -11,7 +11,7 @@
   </head>
   <body>
     <nav class="navbar navbar-dark bg-dark px-4">
-      <a class="navbar-brand" href="/">🎮 Bibliogames</a>
+      <a class="navbar-brand" href="/" data-turbo="false">🎮 Bibliogames</a>
       <div>
         <% if user_signed_in? %>
           <div class="dropdown" data-turbo="false">
@@ -19,8 +19,8 @@
               <%= current_user.username %>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><%= link_to "Ma collection", collection_path, class: "dropdown-item" %></li>
-              <li><%= link_to "Mon compte", edit_user_registration_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Ma collection", collection_path, class: "dropdown-item", data: { turbo: false } %></li>
+              <li><%= link_to "Mon compte", edit_user_registration_path, class: "dropdown-item", data: { turbo: false } %></li>
               <li><hr class="dropdown-divider"></li>
               <li>
                 <%= button_to "Déconnexion", destroy_user_session_path,
