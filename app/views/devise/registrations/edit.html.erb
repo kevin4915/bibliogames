@@ -1,0 +1,41 @@
+<h2 class="mb-4">Mon compte</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="mb-3">
+    <%= f.label :username, "Pseudo", class: "form-label" %>
+    <%= f.text_field :username, autocomplete: "username", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :email, "Email", class: "form-label" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password, "Nouveau mot de passe", class: "form-label" %>
+    <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+    <div class="form-text">Laisser vide si inchangé</div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password_confirmation, "Confirmer le nouveau mot de passe", class: "form-label" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :current_password, "Mot de passe actuel", class: "form-label" %>
+    <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control" %>
+    <div class="form-text">Requis pour valider les modifications</div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.submit "Mettre à jour", class: "btn btn-dark w-100" %>
+  </div>
+<% end %>
+
+<hr>
+<h4>Supprimer mon compte</h4>
+<p>Cette action est irréversible.</p>
+<%= button_to "Supprimer mon compte", registration_path(resource_name), data: { confirm: "Es-tu sûr ?" }, method: :delete, class: "btn btn-outline-danger" %>

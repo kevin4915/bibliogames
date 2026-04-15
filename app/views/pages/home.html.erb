@@ -30,7 +30,7 @@
           </div>
           <% if user_signed_in? %>
             <div class="card-footer p-1">
-              <% available_platforms = game["platforms"]&.select { |p| Platform.exists?(igdb_id: p["id"]) } %>
+              <% available_platforms = game["platforms"]&.select { |p| @platforms_by_igdb_id[p["id"]] } %>
               <% if available_platforms.present? %>
                 <form action="<%= collected_games_path %>" method="post">
                   <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
@@ -39,7 +39,7 @@
                   <input type="hidden" name="cover_url" value="<%= game["cover"] ? "https:#{game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
                   <select name="platform_igdb_id" class="form-select form-select-sm mb-1">
                     <% available_platforms.each do |p| %>
-                      <% platform = Platform.find_by(igdb_id: p["id"]) %>
+                      <% platform = @platforms_by_igdb_id[p["id"]] %>
                       <option value="<%= platform.id %>"><%= platform.name %></option>
                     <% end %>
                   </select>

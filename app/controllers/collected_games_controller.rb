@@ -18,4 +18,10 @@ class CollectedGamesController < ApplicationController
     current_user.collected_games.find_or_create_by!(game: game)
     redirect_back fallback_location: root_path
   end
+
+  def destroy
+    collected_game = current_user.collected_games.find(params[:id])
+    collected_game.destroy
+    redirect_back fallback_location: root_path
+  end
 end

@@ -6,4 +6,6 @@ class User < ApplicationRecord
 
   has_many :collected_games
   has_many :games, through: :collected_games
+
+  validates :username, presence: true, uniqueness: true
 end
