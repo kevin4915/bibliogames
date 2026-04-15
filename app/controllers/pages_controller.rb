@@ -2,7 +2,7 @@ class PagesController < ApplicationController
   skip_before_action :authenticate_user!, only: [:home]
 
   def home
-    @platforms = Platform.order(:name)
+    @platforms_by_manufacturer = Platform.order(:release_order).group_by(&:manufacturer)
 
     if params[:q].present?
       service = IgdbService.new

@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   devise_for :users
   root "pages#home"
 
-  resources :platforms, only: [:show, :edit, :update]
+  resources :platforms, only: [:show]
   resources :collected_games, only: [:create, :destroy]
 
   get "/collection", to: "collection#index"

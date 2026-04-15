@@ -10,7 +10,7 @@ class IgdbService
     post("/platforms", "fields id,name,platform_logo.url; limit 200; sort generation asc;")
   end
 
-  def games_by_platform(igdb_platform_id, limit: 50, offset: 0)
+  def games_by_platform(igdb_platform_id, limit: 48, offset: 0)
     post("/games", "fields id,name,cover.url; where platforms = #{igdb_platform_id}; limit #{limit}; offset #{offset}; sort name asc;")
   end
 
