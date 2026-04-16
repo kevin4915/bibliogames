@@ -35,6 +35,10 @@ class IgdbService
     result["count"] || 0
   end
 
+  def autocomplete(query)
+    post("/games", "fields id,name; search \"#{query}\"; where rating_count > 0; limit 8;")
+  end
+
   private
 
   def fetch_token

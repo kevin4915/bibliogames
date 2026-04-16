@@ -7,4 +7,5 @@ Rails.application.routes.draw do
 
   get "/collection", to: "collection#index"
   get "/collection/:platform_id", to: "collection#show", as: "collection_platform"
+  get "/search/autocomplete", to: "search#autocomplete"
 end

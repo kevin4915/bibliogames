@@ -1,12 +1,20 @@
 <h1 class="mb-4 text-center">🎮 Bibliogames</h1>
 
-<form action="/" method="get" class="mb-5">
-  <div class="input-group">
-    <input type="text" name="q" class="form-control form-control-lg"
-           placeholder="Rechercher un jeu..." value="<%= params[:q] %>">
-    <button class="btn btn-dark" type="submit">Rechercher</button>
-  </div>
-</form>
+<div data-controller="autocomplete" style="position:relative;" class="mb-5">
+  <form action="/" method="get">
+    <div class="input-group">
+      <input type="text" name="q"
+             class="form-control form-control-lg"
+             placeholder="Rechercher un jeu..."
+             value="<%= params[:q] %>"
+             data-autocomplete-target="input"
+             data-action="input->autocomplete#search blur->autocomplete#hide"
+             autocomplete="off">
+      <button class="btn btn-dark" type="submit">Rechercher</button>
+    </div>
+  </form>
+  <ul class="autocomplete-results d-none list-unstyled mb-0" data-autocomplete-target="results"></ul>
+</div>
 
 <% if params[:q].present? %>
   <% if @search_results.present? %>
