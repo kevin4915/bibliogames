@@ -2,14 +2,13 @@ body {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   min-height: 100dvh;
   color: #e0e0e0;
-  padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 .navbar {
-  background: rgb(45, 53, 97) !important;
+  background: #1a1a2e !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: env(safe-area-inset-top);
+  padding-top: max(env(safe-area-inset-top), 12px);
 }
 
 .card {
