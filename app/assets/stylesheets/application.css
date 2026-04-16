@@ -1,3 +1,7 @@
+html {
+  background-color: rgb(45, 53, 97);
+}
+
 body {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   min-height: 100dvh;
@@ -6,7 +10,7 @@ body {
 }
 
 .navbar {
-  background: #1a1a2e !important;
+  background: rgb(45, 53, 97) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: max(env(safe-area-inset-top), 12px);
 }
