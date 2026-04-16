@@ -8,61 +8,65 @@
   </div>
 </form>
 
-<% if @search_results.present? %>
-  <h2 class="mb-3">Résultats pour "<%= params[:q] %>"</h2>
-  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3 mb-5">
-    <% @search_results.each do |game| %>
-      <div class="col">
-        <div class="card h-100 text-center p-2">
-          <div style="height:150px; display:flex; align-items:center; justify-content:center;">
-            <% if game["cover"] %>
-              <img src="https:<%= game["cover"]["url"].gsub('t_thumb', 't_cover_big') %>"
-                   style="max-height:150px; max-width:100%; object-fit:contain;">
-            <% else %>
-              <%= image_tag "no-cover.png", style="max-height:150px; max-width:100%;" %>
-            <% end %>
-          </div>
-          <div class="card-body p-1">
-            <small class="fw-bold"><%= game["name"] %></small>
-            <% if game["platforms"].present? %>
-              <br><small class="text-muted"><%= game["platforms"].map { |p| p["name"] }.join(", ") %></small>
-            <% end %>
-          </div>
-          <% if user_signed_in? %>
-            <div class="card-footer p-1">
-              <% if @collected_igdb_ids.include?(game["id"]) %>
-                <% collected_game = current_user.collected_games.joins(:game).find_by(games: { igdb_id: game["id"] }) %>
-                <%= button_to "✓ Dans ma collection", collected_game_path(collected_game),
-                      method: :delete,
-                      class: "btn btn-success btn-sm w-100" %>
+<% if params[:q].present? %>
+  <% if @search_results.present? %>
+    <h2 class="mb-3">Résultats pour "<%= params[:q] %>"</h2>
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3 mb-5">
+      <% @search_results.each do |game| %>
+        <div class="col">
+          <div class="card h-100 text-center p-2">
+            <div style="height:150px; display:flex; align-items:center; justify-content:center;">
+              <% if game["cover"] %>
+                <img src="https:<%= game["cover"]["url"].gsub('t_thumb', 't_cover_big') %>"
+                     style="max-height:150px; max-width:100%; object-fit:contain;">
               <% else %>
-                <% available_platforms = game["platforms"]&.select { |p| @platforms_by_igdb_id[p["id"]] } %>
-                <% if available_platforms.present? %>
-                  <form action="<%= collected_games_path %>" method="post">
-                    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-                    <input type="hidden" name="igdb_id" value="<%= game["id"] %>">
-                    <input type="hidden" name="title" value="<%= game["name"] %>">
-                    <input type="hidden" name="cover_url" value="<%= game["cover"] ? "https:#{game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
-                    <select name="platform_igdb_id" class="form-select form-select-sm mb-1">
-                      <% available_platforms.each do |p| %>
-                        <% platform = @platforms_by_igdb_id[p["id"]] %>
-                        <option value="<%= platform.id %>"><%= platform.name %></option>
-                      <% end %>
-                    </select>
-                    <button type="submit" class="btn btn-outline-secondary btn-sm w-100">＋ Ajouter</button>
-                  </form>
-                <% else %>
-                  <%= button_to "＋ Ajouter", collected_games_path,
-                        params: { igdb_id: game["id"], title: game["name"], platform_id: nil },
-                        class: "btn btn-outline-secondary btn-sm w-100" %>
-                <% end %>
+                <%= image_tag "no-cover.png", style="max-height:150px; max-width:100%;" %>
               <% end %>
             </div>
-          <% end %>
+            <div class="card-body p-1">
+              <small class="fw-bold"><%= game["name"] %></small>
+              <% if game["platforms"].present? %>
+                <br><small class="text-muted"><%= game["platforms"].map { |p| p["name"] }.join(", ") %></small>
+              <% end %>
+            </div>
+            <% if user_signed_in? %>
+              <div class="card-footer p-1">
+                <% if @collected_igdb_ids.include?(game["id"]) %>
+                  <% collected_game = current_user.collected_games.joins(:game).find_by(games: { igdb_id: game["id"] }) %>
+                  <%= button_to "✓ Dans ma collection", collected_game_path(collected_game),
+                        method: :delete,
+                        class: "btn btn-success btn-sm w-100" %>
+                <% else %>
+                  <% available_platforms = game["platforms"]&.select { |p| @platforms_by_igdb_id[p["id"]] } %>
+                  <% if available_platforms.present? %>
+                    <form action="<%= collected_games_path %>" method="post">
+                      <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+                      <input type="hidden" name="igdb_id" value="<%= game["id"] %>">
+                      <input type="hidden" name="title" value="<%= game["name"] %>">
+                      <input type="hidden" name="cover_url" value="<%= game["cover"] ? "https:#{game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
+                      <select name="platform_igdb_id" class="form-select form-select-sm mb-1">
+                        <% available_platforms.each do |p| %>
+                          <% platform = @platforms_by_igdb_id[p["id"]] %>
+                          <option value="<%= platform.id %>"><%= platform.name %></option>
+                        <% end %>
+                      </select>
+                      <button type="submit" class="btn btn-outline-secondary btn-sm w-100">＋ Ajouter</button>
+                    </form>
+                  <% else %>
+                    <%= button_to "＋ Ajouter", collected_games_path,
+                          params: { igdb_id: game["id"], title: game["name"], platform_id: nil },
+                          class: "btn btn-outline-secondary btn-sm w-100" %>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
         </div>
-      </div>
-    <% end %>
-  </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-muted mb-5">Aucun résultat pour "<%= params[:q] %>".</p>
+  <% end %>
 <% end %>
 
 <% manufacturer_order = ["Nintendo", "Sony", "Sega", "Microsoft", "Atari", "SNK", nil] %>
@@ -70,16 +74,18 @@
   <% platforms = @platforms_by_manufacturer[manufacturer] %>
   <% next if platforms.blank? %>
   <h2 class="mt-4 mb-3"><%= manufacturer || "Autres" %></h2>
-  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3 mb-4">
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4">
     <% platforms.each do |platform| %>
       <div class="col">
         <%= link_to platform_path(platform), class: "text-decoration-none" do %>
-          <div class="card h-100 text-center p-2">
-            <% if platform.logo_filename.present? %>
-              <%= image_tag "platforms/#{platform.logo_filename}", class: "card-img-top mx-auto", style: "width:160px; height:160px; object-fit:contain;" %>
-            <% elsif platform.cover_url.present? %>
-              <img src="<%= platform.cover_url %>" class="card-img-top mx-auto" style="width:160px; height:160px; object-fit:contain;">
-            <% end %>
+          <div class="card h-100 text-center p-2" style="overflow:hidden; min-height:160px;">
+            <div style="height:140px; display:flex; align-items:center; justify-content:center;">
+              <% if platform.logo_filename.present? %>
+                <%= image_tag "platforms/#{platform.logo_filename}", class: "mx-auto", style:"max-width:140px; max-height:140px; object-fit:contain;" %>
+              <% elsif platform.cover_url.present? %>
+                <img src="<%= platform.cover_url %>" class="mx-auto" style="max-width:140px; max-height:140px; object-fit:contain;">
+              <% end %>
+            </div>
           </div>
         <% end %>
       </div>

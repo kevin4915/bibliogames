@@ -15,7 +15,15 @@ class IgdbService
   end
 
   def search(query)
-    post("/games", "fields id,name,cover.url,platforms.name; search \"#{query}\"; where rating_count > 0; limit 20;")
+    # D'abord les jeux populaires
+    results = post("/games", "fields id,name,cover.url,platforms.name; search \"#{query}\"; where rating_count > 0; limit 20;")
+
+    # Si pas de résultats, on cherche sans filtre
+    if results.empty?
+      results = post("/games", "fields id,name,cover.url,platforms.name; search \"#{query}\"; limit 20;")
+    end
+
+    results
   end
 
   def platforms_by_ids(ids)
