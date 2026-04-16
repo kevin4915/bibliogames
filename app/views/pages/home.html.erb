@@ -65,7 +65,7 @@
   </div>
 <% end %>
 
-<% manufacturer_order = ["Nintendo", "Sony", "Sega", "Microsoft", nil] %>
+<% manufacturer_order = ["Nintendo", "Sony", "Sega", "Microsoft", "Atari", "SNK", nil] %>
 <% manufacturer_order.each do |manufacturer| %>
   <% platforms = @platforms_by_manufacturer[manufacturer] %>
   <% next if platforms.blank? %>
