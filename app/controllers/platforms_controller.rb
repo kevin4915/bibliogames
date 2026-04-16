@@ -4,6 +4,7 @@ class PlatformsController < ApplicationController
 
   def show
     @platform = Platform.find(params[:id])
+    @page_title = @platform.name
     @page = (params[:page] || 1).to_i
     offset = (@page - 1) * GAMES_PER_PAGE
 
