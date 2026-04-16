@@ -3,6 +3,7 @@
   <head>
     <title><%= @page_title ? "#{@page_title} | Bibliogames" : "Bibliogames" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#1a1a2e">
     <meta name="description" content="Bibliogames - Répertoriez votre collection de jeux vidéo">
     <meta property="og:title" content="Bibliogames">
     <meta property="og:description" content="Répertoriez votre collection de jeux vidéo">
@@ -23,8 +24,10 @@
       <div>
         <% if user_signed_in? %>
           <div class="dropdown" data-turbo="false">
-            <button class="btn btn-outline-light btn-sm dropdown-toggle px-3" type="button" data-bs-toggle="dropdown">
-              🤖 <%= current_user.username %>
+            <button class="dropdown-toggle border-0 d-flex align-items-center justify-content-center"
+                    type="button" data-bs-toggle="dropdown"
+                    style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.2); color:white; font-weight:bold; font-size:16px; cursor:pointer; flex-shrink:0;">
+              <%= current_user.username.first.upcase %>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><%= link_to "Ma collection", collection_path, class: "dropdown-item", data: { turbo: false } %></li>
