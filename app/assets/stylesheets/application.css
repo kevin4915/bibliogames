@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  background: linear-gradient(135deg, #1e2a4a 0%, #243560 50%, #1a4a8a 100%);
   min-height: 100dvh;
   color: #e0e0e0;
   padding-bottom: env(safe-area-inset-bottom);
