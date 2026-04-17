@@ -1,5 +1,8 @@
 service = IgdbService.new
 
+# Nettoyage des plateformes supprimées
+Platform.where(name: ["Neo Geo Pocket", "Hyper Neo Geo 64"]).destroy_all
+
 platform_ids = [
   18,   # NES
   19,   # SNES
