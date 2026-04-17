@@ -39,8 +39,6 @@ platform_ids = [
   79,   # Neo Geo MVS
   80,   # Neo Geo AES
   136,  # Neo Geo CD
-  135,  # Hyper Neo Geo 64
-  119,  # Neo Geo Pocket
   120,  # Neo Geo Pocket Color
 ]
 
@@ -77,9 +75,7 @@ puts "Mise à jour des métadonnées..."
   "PlayStation"                         => { manufacturer: "Sony",      logo_filename: "ps1.png",             release_order: 17 },
   "Nintendo 64"                         => { manufacturer: "Nintendo",  logo_filename: "n64.png",             release_order: 18 },
   "Game Boy Color"                      => { manufacturer: "Nintendo",  logo_filename: "gbc.png",             release_order: 19 },
-  "Neo Geo Pocket"                      => { manufacturer: "SNK",       logo_filename: "neogeopocket.png",    release_order: 20 },
   "Neo Geo Pocket Color"                => { manufacturer: "SNK",       logo_filename: "neogeopocketcolor.png",release_order: 21 },
-  "Hyper Neo Geo 64"                    => { manufacturer: "SNK",       logo_filename: "hyperneogeo64.png",   release_order: 22 },
   "Dreamcast"                           => { manufacturer: "Sega",      logo_filename: "dreamcast.png",       release_order: 23 },
   "PlayStation 2"                       => { manufacturer: "Sony",      logo_filename: "ps2.png",             release_order: 24 },
   "Game Boy Advance"                    => { manufacturer: "Nintendo",  logo_filename: "gba.png",             release_order: 25 },
