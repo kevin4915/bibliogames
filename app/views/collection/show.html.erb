@@ -10,16 +10,19 @@
   <% @collected_games.each do |collected_game| %>
     <div class="col">
       <div class="card h-100 text-center p-2">
-        <div style="height:150px; display:flex; align-items:center; justify-content:center;">
-          <% if collected_game.game.cover_url.present? %>
-            <img src="<%= collected_game.game.cover_url %>" style="max-height:150px; max-width:100%; object-fit:contain;">
-          <% else %>
-            <%= image_tag "no-cover.png", style: "max-height:150px; max-width:100%;" %>
-          <% end %>
-        </div>
-        <div class="card-body p-1">
-          <small class="fw-bold"><%= collected_game.game.title %></small>
-        </div>
+        <% path = collected_game.game.platform.present? ? platform_game_path(collected_game.game.platform, collected_game.game.igdb_id, title: collected_game.game.title) : search_game_path(collected_game.game.igdb_id) %>
+        <%= link_to path, class: "text-decoration-none" do %>
+          <div style="height:150px; display:flex; align-items:center; justify-content:center;">
+            <% if collected_game.game.cover_url.present? %>
+              <img src="<%= collected_game.game.cover_url %>" style="max-height:150px; max-width:100%; object-fit:contain;">
+            <% else %>
+              <%= image_tag "no-cover.png", style: "max-height:150px; max-width:100%;" %>
+            <% end %>
+          </div>
+          <div class="card-body p-1 d-flex align-items-center justify-content-center" style="height:70px; overflow:hidden;">
+            <small class="fw-bold text-white"><%= collected_game.game.title %></small>
+          </div>
+        <% end %>
         <div class="card-footer p-1">
           <%= button_to "✕ Retirer", collected_game_path(collected_game),
                 method: :delete,

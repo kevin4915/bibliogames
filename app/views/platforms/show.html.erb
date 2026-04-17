@@ -9,17 +9,19 @@
   <% @games.each do |game| %>
     <div class="col">
       <div class="card h-100 text-center p-2">
-        <div style="height:150px; display:flex; align-items:center; justify-content:center;">
-          <% if game["cover"] %>
-            <img src="https:<%= game["cover"]["url"].gsub('t_thumb', 't_cover_big') %>"
-                style="max-height:150px; max-width:100%; object-fit:contain;">
-          <% else %>
-            <%= image_tag "no-cover.png", style: "max-height:150px; max-width:100%; object-fit:contain;" %>
-          <% end %>
-        </div>
-        <div class="card-body p-1">
-          <small class="card-title fw-bold"><%= game["name"] %></small>
-        </div>
+        <%= link_to platform_game_path(@platform, game["id"], title: game["name"]), class: "text-decoration-none" do %>
+          <div style="height:150px; display:flex; align-items:center; justify-content:center;">
+            <% if game["cover"] %>
+              <img src="https:<%= game["cover"]["url"].gsub('t_thumb', 't_cover_big') %>"
+                  style="max-height:150px; max-width:100%; object-fit:contain;">
+            <% else %>
+              <%= image_tag "no-cover.png", style: "max-height:150px; max-width:100%; object-fit:contain;" %>
+            <% end %>
+          </div>
+          <div class="card-body p-1 d-flex align-items-center justify-content-center" style="height:70px; overflow:hidden;">
+            <small class="card-title fw-bold text-white text-center"><%= game["name"] %></small>
+          </div>
+        <% end %>
         <% if user_signed_in? %>
           <div class="card-footer p-1">
             <% if @collected_igdb_ids.include?(game["id"]) %>

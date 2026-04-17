@@ -39,6 +39,11 @@ class IgdbService
     post("/games", "fields id,name; search \"#{query}\"; where rating_count > 0; limit 8;")
   end
 
+  def game_details(igdb_id)
+    result = post("/games", "fields name,cover.url,summary,storyline,rating,aggregated_rating,first_release_date,platforms.name,genres.name,screenshots.url; where id = #{igdb_id};")
+    result.first
+  end
+
   private
 
   def fetch_token

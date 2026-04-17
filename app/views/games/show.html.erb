@@ -1,0 +1,98 @@
+<div class="mb-3">
+  <%= link_to "← Retour", request.referer || root_path, class: "btn btn-outline-secondary btn-sm" %>
+</div>
+
+<div class="row">
+  <div class="col-md-3 text-center mb-4">
+    <% if @game&.dig("cover", "url") %>
+      <img src="https:<%= @game["cover"]["url"].gsub('t_thumb', 't_cover_big') %>"
+           style="max-width:100%; border-radius:8px; object-fit:contain;">
+    <% else %>
+      <%= image_tag "no-cover.png", style: "max-width:200px; border-radius:8px;" %>
+    <% end %>
+
+    <div class="mt-3">
+      <% if user_signed_in? %>
+        <% if @collected_game %>
+          <%= button_to "✓ Dans ma collection", collected_game_path(@collected_game),
+                method: :delete,
+                class: "btn btn-success w-100" %>
+        <% else %>
+          <% available_platforms = @game&.dig("platforms")&.select { |p| Platform.exists?(igdb_id: p["id"]) } %>
+          <% if available_platforms.present? %>
+            <form action="<%= collected_games_path %>" method="post">
+              <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+              <input type="hidden" name="igdb_id" value="<%= @game_record.igdb_id %>">
+              <input type="hidden" name="title" value="<%= @game_record.title %>">
+              <input type="hidden" name="cover_url" value="<%= @game&.dig("cover", "url") ? "https:#{@game["cover"]["url"].gsub('t_thumb', 't_cover_big')}" : "" %>">
+              <select name="platform_igdb_id" class="form-select form-select-sm mb-2">
+                <% available_platforms.each do |p| %>
+                  <% platform = Platform.find_by(igdb_id: p["id"]) %>
+                  <option value="<%= platform.id %>"><%= platform.name %></option>
+                <% end %>
+              </select>
+              <button type="submit" class="btn btn-outline-secondary w-100">＋ Ajouter à ma collection</button>
+            </form>
+          <% else %>
+            <%= button_to "＋ Ajouter à ma collection", collected_games_path,
+                  params: { igdb_id: @game_record.igdb_id, title: @game_record.title, platform_id: nil, cover_url: @game_record.cover_url },
+                  class: "btn btn-outline-secondary w-100" %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="col-md-9">
+    <h1 class="mb-2"><%= @game_record.title %></h1>
+
+    <div class="d-flex gap-3 mb-3 flex-wrap">
+      <% if @game&.dig("first_release_date") %>
+        <span class="text-muted">📅 <%= Time.at(@game["first_release_date"]).strftime("%d/%m/%Y") %></span>
+      <% end %>
+      <% if @game&.dig("platforms") %>
+        <span class="text-muted">🎮 <%= @game["platforms"].map { |p| p["name"] }.join(", ") %></span>
+      <% end %>
+      <% if @game&.dig("genres") %>
+        <span class="text-muted">🏷️ <%= @game["genres"].map { |g| g["name"] }.join(", ") %></span>
+      <% end %>
+    </div>
+
+    <div class="d-flex gap-4 mb-4">
+      <% if @game&.dig("rating") %>
+        <div class="text-center">
+          <div class="fs-4 fw-bold text-white"><%= @game["rating"].round %>%</div>
+          <small class="text-muted">Note joueurs</small>
+        </div>
+      <% end %>
+      <% if @game&.dig("aggregated_rating") %>
+        <div class="text-center">
+          <div class="fs-4 fw-bold text-white"><%= @game["aggregated_rating"].round %>%</div>
+          <small class="text-muted">Note presse</small>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @game&.dig("summary") %>
+      <h4>Résumé</h4>
+      <p class="text-muted"><%= @game["summary"] %></p>
+    <% end %>
+
+    <% if @game&.dig("storyline") %>
+      <h4>Histoire</h4>
+      <p class="text-muted"><%= @game["storyline"] %></p>
+    <% end %>
+  </div>
+</div>
+
+<% if @game&.dig("screenshots") %>
+  <h4 class="mt-4 mb-3">Screenshots</h4>
+  <div class="row row-cols-2 row-cols-md-3 g-3">
+    <% @game["screenshots"].first(6).each do |screenshot| %>
+      <div class="col">
+        <img src="https:<%= screenshot["url"].gsub('t_thumb', 't_screenshot_big') %>"
+             style="width:100%; border-radius:8px; object-fit:cover;">
+      </div>
+    <% end %>
+  </div>
+<% end %>
