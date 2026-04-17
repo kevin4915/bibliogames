@@ -92,11 +92,11 @@
       <div class="col">
         <%= link_to platform_path(platform), class: "text-decoration-none" do %>
           <div class="card h-100 text-center p-2" style="overflow:hidden; min-height:160px;">
-            <div style="height:140px; display:flex; align-items:center; justify-content:center;">
+            <div style="height:140px; display:flex; align-items:center; justify-content:center; padding:24px;">
               <% if platform.logo_filename.present? %>
-                <%= image_tag "platforms/#{platform.logo_filename}", class: "mx-auto", style:"max-width:140px; max-height:140px; object-fit:contain;" %>
+                <%= image_tag "platforms/#{platform.logo_filename}", class: "mx-auto", style:"width:100%; height:100%; object-fit:contain;" %>
               <% elsif platform.cover_url.present? %>
-                <img src="<%= platform.cover_url %>" class="mx-auto" style="max-width:140px; max-height:140px; object-fit:contain;">
+                <img src="<%= platform.cover_url %>" class="mx-auto" style="width:100%; height:100%; object-fit:contain;">
               <% end %>
             </div>
           </div>
