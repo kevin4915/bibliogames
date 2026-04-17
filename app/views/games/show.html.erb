@@ -88,10 +88,23 @@
 <% if @game&.dig("screenshots") %>
   <h4 class="mt-4 mb-3">Screenshots</h4>
   <div class="row row-cols-2 row-cols-md-3 g-3">
-    <% @game["screenshots"].first(6).each do |screenshot| %>
+    <% @game["screenshots"].first(6).each_with_index do |screenshot, index| %>
       <div class="col">
         <img src="https:<%= screenshot["url"].gsub('t_thumb', 't_screenshot_big') %>"
-             style="width:100%; border-radius:8px; object-fit:cover;">
+             style="width:100%; border-radius:8px; object-fit:cover; cursor:pointer;"
+             data-bs-toggle="modal"
+             data-bs-target="#screenshot-<%= index %>">
+
+        <div class="modal fade" id="screenshot-<%= index %>" tabindex="-1">
+          <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark border-0">
+              <div class="modal-body p-0 text-center">
+                <img src="https:<%= screenshot["url"].gsub('t_thumb', 't_1080p') %>"
+                     style="max-width:100%; height:500px; border-radius:8px;">
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     <% end %>
   </div>
