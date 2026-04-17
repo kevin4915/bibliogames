@@ -1,12 +1,12 @@
-<div class="d-flex align-items-center mb-4">
-  <%= link_to root_path, class: "btn btn-outline-secondary btn-sm me-3" do %>
+<div class="d-flex align-items-center mb-4 gap-2">
+  <%= link_to root_path, class: "btn btn-outline-secondary btn-sm flex-shrink-0" do %>
     ← Retour
   <% end %>
-  <h1 class="mb-0"><%= @platform.name %></h1>
-  <div class="ms-auto d-flex gap-2">
+  <h1 class="mb-0 flex-grow-1 platform-title text-center"><%= @platform.name %></h1>
+  <div class="d-flex gap-1 flex-shrink-0">
     <%= link_to "A-Z", platform_path(@platform, sort: "alphabetique", page: 1),
           class: "btn btn-sm #{@sort == 'alphabetique' ? 'btn-secondary' : 'btn-outline-secondary'}" %>
-    <%= link_to "⭐ Popularité", platform_path(@platform, sort: "popularite", page: 1),
+    <%= link_to "⭐", platform_path(@platform, sort: "popularite", page: 1),
           class: "btn btn-sm #{@sort == 'popularite' ? 'btn-secondary' : 'btn-outline-secondary'}" %>
   </div>
 </div>
