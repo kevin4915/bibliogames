@@ -1,0 +1,11 @@
+fr:
+  devise:
+    sessions:
+      signed_in: "Connexion réussie !"
+      signed_out: "Déconnexion réussie !"
+    registrations:
+      signed_up: "Compte créé avec succès !"
+      updated: "Compte mis à jour avec succès !"
+      destroyed: "Compte supprimé."
+    passwords:
+      updated: "Mot de passe mis à jour avec succès !"

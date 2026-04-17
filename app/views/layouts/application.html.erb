@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bibliogames">
     <meta name="description" content="Bibliogames - Répertoriez votre collection de jeux vidéo">
     <meta property="og:title" content="Bibliogames">
     <meta property="og:description" content="Répertoriez votre collection de jeux vidéo">
@@ -17,16 +18,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-title" content="Bibliogames">
     <link rel="manifest" href="/site.webmanifest">
     <%= stylesheet_link_tag :app %>
     <%= javascript_importmap_tags %>
   </head>
   <body>
-    <nav class="navbar navbar-dark px-4">
+    <nav class="navbar navbar-dark px-4 d-flex align-items-center">
       <%= link_to root_path, class: "navbar-brand", data: { turbo: false } do %>
         <%= image_tag "logo.png", height: 40 %>
       <% end %>
+
+      <% if user_signed_in? %>
+        <span class="text-white fw-bold mx-auto">Bonjour, <%= current_user.username %> 👋</span>
+      <% end %>
+
       <div>
         <% if user_signed_in? %>
           <div class="dropdown" data-turbo="false">
