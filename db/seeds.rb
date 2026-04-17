@@ -81,7 +81,7 @@ puts "Mise à jour des métadonnées..."
   "Neo Geo Pocket Color"                => { manufacturer: "SNK",       logo_filename: "neogeopocketcolor.png",release_order: 21, logo_size: nil },
   "Dreamcast"                           => { manufacturer: "Sega",      logo_filename: "dreamcast.png",        release_order: 23, logo_size: nil },
   "PlayStation 2"                       => { manufacturer: "Sony",      logo_filename: "ps2.png",              release_order: 24, logo_size: nil },
-  "Game Boy Advance"                    => { manufacturer: "Nintendo",  logo_filename: "gba.png",              release_order: 25, logo_size: 95  },
+  "Game Boy Advance"                    => { manufacturer: "Nintendo",  logo_filename: "gba.png",              release_order: 25, logo_size: nil },
   "Nintendo GameCube"                   => { manufacturer: "Nintendo",  logo_filename: "ngc.png",              release_order: 26, logo_size: 95  },
   "Xbox"                                => { manufacturer: "Microsoft", logo_filename: "xbox.png",             release_order: 27, logo_size: nil },
   "Nintendo DS"                         => { manufacturer: "Nintendo",  logo_filename: "ds.png",               release_order: 28, logo_size: nil },
