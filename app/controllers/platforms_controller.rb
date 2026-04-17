@@ -4,13 +4,15 @@ class PlatformsController < ApplicationController
 
   def show
     @platform = Platform.find(params[:id])
-    @page_title = @platform.name
     @page = (params[:page] || 1).to_i
-    offset = (@page - 1) * GAMES_PER_PAGE
+    @sort = params[:sort] || "popularite"
+    offset = (@page - 1) * 48
+
+    igdb_sort = @sort == "popularite" ? "rating_count desc" : "name asc"
 
     service = IgdbService.new
-    @games = service.games_by_platform(@platform.igdb_id, limit: GAMES_PER_PAGE, offset: offset)
-    @has_next = @games.size == GAMES_PER_PAGE
+    @games = service.games_by_platform(@platform.igdb_id, limit: 48, offset: offset, sort: igdb_sort)
+    @has_next = @games.size == 48
 
     if user_signed_in?
       igdb_ids = @games.map { |g| g["id"] }
