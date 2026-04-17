@@ -11,7 +11,7 @@ class IgdbService
   end
 
   def games_by_platform(igdb_platform_id, limit: 48, offset: 0, sort: "name asc")
-    post("/games", "fields id,name,cover.url; where platforms = #{igdb_platform_id}; limit #{limit}; offset #{offset}; sort #{sort};")
+    post("/games", "fields id,name,cover.url; where platforms = [#{igdb_platform_id}]; limit #{limit}; offset #{offset}; sort #{sort};")
   end
 
   def search(query)
@@ -31,7 +31,7 @@ class IgdbService
   end
 
   def games_count_by_platform(igdb_platform_id)
-    result = post("/games/count", "where platforms = #{igdb_platform_id};")
+    result = post("/games/count", "where platforms = [#{igdb_platform_id}];")
     result["count"] || 0
   end
 
